@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+{% block title %}{{ article.headline }}{% endblock %}
+
+{% block content %}
+<h1>{{ article.headline }}</h1>
+<p>{{ article.body }}</p>
+<p>Category: {{ article.category.name }}</p>
+<p>Average Rating: {{ article.average_rating }}</p>
+
+<hr>
+
+{% if user.is_authenticated %}
+  <h3>Rate this article:</h3>
+  <form method="POST" action="{% url 'rate_article' article.pk %}">
+    {% csrf_token %}
+    <label><input type="radio" name="score" value="1"> ⭐</label><br>
+    <label><input type="radio" name="score" value="2"> ⭐⭐</label><br>
+    <label><input type="radio" name="score" value="3"> ⭐⭐⭐</label><br>
+    <label><input type="radio" name="score" value="4"> ⭐⭐⭐⭐</label><br>
+    <label><input type="radio" name="score" value="5"> ⭐⭐⭐⭐⭐</label><br>
+    <button type="submit">Submit Rating</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Login</a> to rate this article.</p>
+{% endif %}
+
+<hr>
+
+{% if related_articles %}
+  <h3>Related Articles</h3>
+  <ul>
+    {% for rel in related_articles %}
+      <li><a href="{% url 'article_detail' rel.pk %}">{{ rel.headline }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% endblock %}
+
+
+
+
+
+{% comment %} <h2>{{ article.headline }}</h2>
+<p>{{ article.body }}</p>
+<p>Category: {{ article.category }}</p>
+<p>Average Rating: {{ article.average_rating }}</p>
+
+<h2>{{ article.headline }}</h2>
+<p>{{ article.body }}</p>
+
+<h3>Related Articles</h3>
+{% for rel in related_articles %}
+  <h4><a href="{% url 'article_detail' rel.pk %}">{{ rel.headline }}</a></h4>
+{% endfor %}
+
+
+{% if user.is_authenticated and user.is_viewer %}
+<form method="post" action="{% url 'rate_article' article.pk %}">
+  {% csrf_token %}
+  <label>Rate this article (0-4):</label>
+  <select name="score">
+    <option value="0">0</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+  </select>
+  <button type="submit">Submit</button>
+</form>
+{% endif %} {% endcomment %}
+{% comment %} <h1>{{ article.headline }}</h1>
+<p><strong>By:</strong> {{ article.author }}</p>
+<p>{{ article.body }}</p>
+
+<h3>Related Articles</h3>
+<ul>
+    {% for related in related_articles %}
+        <li><a href="{% url 'article_detail' related.pk %}">{{ related.headline }}</a></li>
+    {% empty %}
+        <li>No related articles found.</li>
+    {% endfor %}
+</ul> {% endcomment %}
+

@@ -1,0 +1,22 @@
+{% comment %} <h2>Latest Articles</h2>
+{% for article in articles %}
+  <h3><a href="{% url 'article_detail' article.pk %}">{{ article.headline }}</a></h3>
+  <p>{{ article.short_body }}</p>
+{% endfor %} {% endcomment %}
+
+<h1>Latest News</h1>
+ {% if user.is_authenticated and user.is_editor %}
+    <a href="{% url 'add_article' %}">Add New Article</a>
+{% endif %}
+<ul>
+ 
+
+    {% for article in articles %}
+        <li>
+            <a href="{% url 'article_detail' article.pk %}">{{ article.headline }}</a>
+            <p>{{ article.short_body }}</p>
+        </li>
+    {% empty %}
+        <li>No articles available.</li>
+    {% endfor %}
+</ul>

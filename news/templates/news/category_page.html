@@ -1,0 +1,6 @@
+def category_page(request, category_name):
+    category = get_object_or_404(Category, name=category_name)
+    articles = category.articles.all().order_by("-average_rating")
+    for article in articles:
+        article.short_body = article.body[:150] + "..." if len(article.body) > 150 else article.body
+    return render(request, "news/category_page.html", {"category": category, "articles": articles})
