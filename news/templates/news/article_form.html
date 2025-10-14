@@ -2,10 +2,41 @@
 {% block content %}
 <h1>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Article</h1>
 
-<form method="POST">
+{% comment %} <form method="POST">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Save</button>
+</form> {% endcomment %}
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-4">
+        {{ form.headline.label_tag }}
+        {{ form.headline }}
+        {% if form.headline.errors %}
+            <p class="text-red-500 text-sm">{{ form.headline.errors }}</p>
+        {% endif %}
+    </div>
+
+    <div class="mb-4">
+        {{ form.body.label_tag }}
+        {{ form.body }}
+        {% if form.body.errors %}
+            <p class="text-red-500 text-sm">{{ form.body.errors }}</p>
+        {% endif %}
+    </div>
+
+    <div class="mb-4">
+        {{ form.category.label_tag }}
+        {{ form.category }}
+        {% if form.category.errors %}
+            <p class="text-red-500 text-sm">{{ form.category.errors }}</p>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+        Submit
+    </button>
 </form>
+
 
 {% endblock %}
